@@ -56,6 +56,17 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '22mb' }));
 
+// Lightweight health / uptime endpoints for UptimeRobot or cron-job.org
+app.get(['/health', '/ping'], (_req: Request, res: Response) => {
+  const bot = getTelegramBotState();
+  res.status(200).json({
+    ok: true,
+    status: 'alive',
+    uptimeSeconds: Math.floor(process.uptime()),
+    botRunning: bot.running,
+  });
+});
+
 // Status endpoint — never returns secret values
 app.get('/api/telegram/status', (_req: Request, res: Response) => {
   const { token, chatId } = getTelegramConfig();
