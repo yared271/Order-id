@@ -1,0 +1,6 @@
+{
+  "name": "OrderBot",
+  "description": "English ID Order Bot that turns Front and Back ID photos into 300 DPI print-ready JPG order sheets with Normal, Reverse, and Flip + Reverse orientations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
